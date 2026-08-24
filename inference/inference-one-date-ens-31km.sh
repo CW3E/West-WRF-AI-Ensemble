@@ -8,7 +8,7 @@
 #SBATCH --gpus-per-node=1
 #SBATCH --gpus-per-task=1
 #SBATCH --cpus-per-task=4
-#SBATCH --array=0-3
+#SBATCH --array=0-5
 #SBATCH --time=5:00:00
 #SBATCH --output=../logs/ENS_%A_%a.log
 #SBATCH --error=../logs/ENS_%A_%a.err
@@ -39,6 +39,7 @@ while [[ "$current_date" -le "$date_end" ]]; do
     current_date=$(date -d "${current_date} +${date_step_days} day" +"%Y%m%d")
 done
 
+epochs=(80 82 84 86 88 90)  # Define list of epochs to process
 epoch=${epochs[$SLURM_ARRAY_TASK_ID]}
 echo "Processing EPOCH $epoch"
 
